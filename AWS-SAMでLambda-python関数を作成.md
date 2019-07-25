@@ -1,0 +1,292 @@
+https://www.wakuwakubank.com/posts/640-aws-sam/
+
+
+# AWS SAM CLIをインストール
+https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install-mac.html#serverless-sam-cli-install-mac-homebrew
+```
+$ brew tap aws/tap
+$ brew install aws-sam-cli
+
+$ sam --version
+SAM CLI, version 0.18.0
+```
+
+# アプリケーションの作成
+
+```
+$ sam init --runtime python3.6 --name billing
+[+] Initializing project structure...
+
+Project generated: ./billing
+
+Steps you can take next within the project folder
+===================================================
+[*] Invoke Function: sam local invoke HelloWorldFunction --event event.json
+[*] Start API Gateway locally: sam local start-api
+
+Read billing/README.md for further instructions
+
+[*] Project initialization is now complete
+
+```
+
+```
+$ tree billing/
+billing/
+├── README.md
+├── event.json
+├── hello_world
+│   ├── __init__.py
+│   ├── app.py
+│   └── requirements.txt
+├── packaged.yaml
+├── template.yaml
+└── tests
+    └── unit
+        ├── __init__.py
+        └── test_handler.py
+```
+billingというプロジェクト名で作ったのですが、 hello_worldのsample残る。
+
+# template.yaml(SAMテンプレート)
+```
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  billing
+
+  Sample SAM Template for billing
+
+# More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
+Globals:
+  Function:
+    Timeout: 3
+
+Resources:
+  HelloWorldFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      CodeUri: hello_world/
+      Handler: app.lambda_handler
+      Runtime: python3.6
+      Events:
+        HelloWorld:
+          Type: Api # More info about API Event Source: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api
+          Properties:
+            Path: /hello
+            Method: get
+
+Outputs:
+  # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
+  # Find out more about other implicit resources you can reference within SAM
+  # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
+  HelloWorldApi:
+    Description: "API Gateway endpoint URL for Prod stage for Hello World function"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/hello/"
+  HelloWorldFunction:
+    Description: "Hello World Lambda Function ARN"
+    Value: !GetAtt HelloWorldFunction.Arn
+  HelloWorldFunctionIamRole:
+    Description: "Implicit IAM Role created for Hello World function"
+    Value: !GetAtt HelloWorldFunctionRole.Arn
+
+```
+
+# CloudFormationについて
+
+SAM は CloudFormationテンプレート の拡張版なので、CloudFormation の知識も必要です。
+CloudFormation については下記ページで取り上げています。
+
+
+# ローカルテスト
+## 指定Lambda関数を実行( sam local invoke )
+sam local invoke でLambda関数を指定して、ローカルテストを実行できます。
+
+HelloWorldFunctionはtemplate.yaml中のResourcesで定義したので、invokeできる。
+```
+$ sam local invoke HelloWorldFunction --event event.json
+2019-07-25 13:27:34 Invoking app.lambda_handler (python3.6)
+2019-07-25 13:27:34 Found credentials in shared credentials file: ~/.aws/credentials
+
+Fetching lambci/lambda:python3.6 Docker container image.................................................................................................................................................................................................................................................................................................................................................................................................................
+2019-07-25 13:28:25 Mounting /Users/outan/workspace/aws/billing/hello_world as /var/task:ro,delegated inside runtime container
+START RequestId: 98d4b1fa-0179-43ee-b01e-a15b47c76527 Version: $LATEST
+END RequestId: 98d4b1fa-0179-43ee-b01e-a15b47c76527
+REPORT RequestId: 98d4b1fa-0179-43ee-b01e-a15b47c76527 Duration: 9 ms Billed Duration: 100 ms Memory Size: 128 MB Max Memory Used: 19 MB
+
+{"statusCode": 200, "body": "{\"message\": \"hello world\"}"}
+```
+
+※lambci/lambda:python3.6 Docker containerがダウンロードされたようですが、 docker psでは確認できないようです。
+
+
+## ローカルAPI Gatewayの起動( sam local start-api )
+sam local start-api を実行すると、ローカル上でAPI Gatewayを起動できます。
+```
+$sam local start-api
+2019-07-25 14:03:40 Mounting HelloWorldFunction at http://127.0.0.1:3000/hello [GET]
+2019-07-25 14:03:40 You can now browse to the above endpoints to invoke your functions. You do not need to restart/reload SAM CLI while working on your functions, changes will be reflected instantly/automatically. You only need to restart SAM CLI if you update your AWS SAM template
+2019-07-25 14:03:40  * Running on http://127.0.0.1:3000/ (Press CTRL+C to quit)
+```
+
+curlでリクエストしてみます。
+```
+curl http://127.0.0.1:3000/hello
+{"message": "hello world"}(base)
+```
+
+API Gatewayの方のlog:
+```
+2019-07-25 14:05:31 Invoking app.lambda_handler (python3.6)
+2019-07-25 14:05:31 Found credentials in shared credentials file: ~/.aws/credentials
+
+Fetching lambci/lambda:python3.6 Docker container image......
+2019-07-25 14:05:34 Mounting /Users/outan/workspace/aws/billing/hello_world as /var/task:ro,delegated inside runtime container
+START RequestId: cf58f644-552a-4308-b6cb-55c5a15ac178 Version: $LATEST
+END RequestId: cf58f644-552a-4308-b6cb-55c5a15ac178
+REPORT RequestId: cf58f644-552a-4308-b6cb-55c5a15ac178 Duration: 5 ms Billed Duration: 100 ms Memory Size: 128 MB Max Memory Used: 19 MB
+2019-07-25 14:05:35 No Content-Type given. Defaulting to 'application/json'.
+2019-07-25 14:05:35 127.0.0.1 - - [25/Jul/2019 14:05:35] "GET /hello HTTP/1.1" 200 -
+```
+
+# デプロイ
+## 認証情報
+デプロイ時、AWSリソースの作成・管理を行う権限を持ったIAMユーザーが必要です。
+
+## テンプレートを検証( sam validate )
+sam validate でテンプレートを検証できます。
+```
+$ sam validate
+2019-07-25 14:07:00 Found credentials in shared credentials file: ~/.aws/credentials
+```
+
+## S3バケットを作成( aws s3 mb )
+AWS CLI でS3バケットを作成します。
+```
+$ aws s3 mb s3://sample-sam-hello-world-outan
+make_bucket: sample-sam-hello-world-outan
+
+$ aws s3 ls | ag sample-sam-hello-world-outan
+2019-07-25 14:10:46 sample-sam-hello-world-outan
+```
+
+## パッケージ化してS3にアップロード( sam package )
+```
+$ sam package \
+>     --output-template-file packaged.yaml \
+>     --s3-bucket sample-sam-hello-world-outan
+Uploading to 2cf4a877845b58e566c2fd9ceb751b40  847 / 847.0  (100.00%)
+Successfully packaged artifacts and wrote output template to file packaged.yaml.
+Execute the following command to deploy the packaged template
+aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged.yaml --stack-name <YOUR STACK NAME>
+```
+最後のところのcloudfarmation deployコマンドはどういう意味合い？　
+次の段階で、こうやりないさい？
+```
+aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged.yaml --stack-name <YOUR STACK NAME>
+```
+
+```
+$ aws s3 ls s3://sample-sam-hello-world-outan
+2019-07-25 14:13:50        847 2cf4a877845b58e566c2fd9ceb751b40
+
+$ lsal packaged.yaml
+12908350606 -rw-r--r--  1 outan  staff  -  1.0K  7 25 14:13:50 2019 packaged.yaml
+
+$ aws cloudformation list-stacks　⇒なにもない。
+```
+S3上ではlambdaのsourcecodeのみで、 生成されていたcloudfarmationようtemplate packaged.yamlはローカルに生成されていた。
+
+## デプロイ( sam deploy )
+```
+$ aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged.yaml --stack-name sam-app-hello-world --capabilities CAPABILITY_IAM
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - sam-app-hello-world
+```
+※--capabilities CAPABILITY_IAMがないと、以下のエラーが発生する。
+```
+Failed to create the changeset: Waiter ChangeSetCreateComplete failed: Waiter encountered a terminal failure state Status: FAILED. Reason: Requires capabilities : [CAPABILITY_IAM]
+```
+※ sam deployを使わずに、 cloudfomation deployでも同じことができるのかな？
+
+## 作成されたリソースを確認( aws cloudformation list-stack-resources )
+$ aws cloudformation list-stack-resources --stack-name sam-app-hello-world
+```
+{
+    "StackResourceSummaries": [
+        {
+            "LogicalResourceId": "HelloWorldFunction",
+            "PhysicalResourceId": "sam-app-hello-world-HelloWorldFunction-1JI9RYXNVG0GT",
+            "ResourceType": "AWS::Lambda::Function",
+            "LastUpdatedTimestamp": "2019-07-25T05:22:07.676Z",
+            "ResourceStatus": "CREATE_COMPLETE"
+        },
+        {
+            "LogicalResourceId": "HelloWorldFunctionHelloWorldPermissionProd",
+            "PhysicalResourceId": "sam-app-hello-world-HelloWorldFunctionHelloWorldPermissionProd-1FI4EEXTBZCKQ",
+            "ResourceType": "AWS::Lambda::Permission",
+            "LastUpdatedTimestamp": "2019-07-25T05:22:23.656Z",
+            "ResourceStatus": "CREATE_COMPLETE"
+        },
+        {
+            "LogicalResourceId": "HelloWorldFunctionHelloWorldPermissionTest",
+            "PhysicalResourceId": "sam-app-hello-world-HelloWorldFunctionHelloWorldPermissionTest-CZ0SCCRDLC22",
+            "ResourceType": "AWS::Lambda::Permission",
+            "LastUpdatedTimestamp": "2019-07-25T05:22:24.217Z",
+            "ResourceStatus": "CREATE_COMPLETE"
+        },
+        {
+            "LogicalResourceId": "HelloWorldFunctionRole",
+            "PhysicalResourceId": "sam-app-hello-world-HelloWorldFunctionRole-10P56J80CLZNP",
+            "ResourceType": "AWS::IAM::Role",
+            "LastUpdatedTimestamp": "2019-07-25T05:22:02.846Z",
+            "ResourceStatus": "CREATE_COMPLETE"
+        },
+        {
+            "LogicalResourceId": "ServerlessRestApi",
+            "PhysicalResourceId": "wmxs02bswh",
+            "ResourceType": "AWS::ApiGateway::RestApi",
+            "LastUpdatedTimestamp": "2019-07-25T05:22:11.062Z",
+            "ResourceStatus": "CREATE_COMPLETE"
+        },
+        {
+            "LogicalResourceId": "ServerlessRestApiDeployment47fc2d5f9d",
+            "PhysicalResourceId": "z8tjhe",
+            "ResourceType": "AWS::ApiGateway::Deployment",
+            "LastUpdatedTimestamp": "2019-07-25T05:22:14.167Z",
+            "ResourceStatus": "CREATE_COMPLETE"
+        },
+        {
+            "LogicalResourceId": "ServerlessRestApiProdStage",
+            "PhysicalResourceId": "Prod",
+            "ResourceType": "AWS::ApiGateway::Stage",
+            "LastUpdatedTimestamp": "2019-07-25T05:22:18.339Z",
+            "ResourceStatus": "CREATE_COMPLETE"
+        }
+    ]
+}
+```
+
+## API Gatewayのエンドポイントを確認
+
+```
+$ aws cloudformation describe-stacks \
+> --stack-name sam-app-hello-world \
+> --query 'Stacks[].Outputs[?OutputKey==`HelloWorldApi`]' \
+> --output table
+--------------------------------------------------------------------------------------------
+|                                      DescribeStacks                                      |
++-------------+----------------------------------------------------------------------------+
+|  Description|  API Gateway endpoint URL for Prod stage for Hello World function          |
+|  OutputKey  |  HelloWorldApi                                                             |
+|  OutputValue|  https://wmxs02bswh.execute-api.ap-northeast-1.amazonaws.com/Prod/hello/   |
++-------------+----------------------------------------------------------------------------+
+```
+curlでリクエストしてみます。
+
+```
+$ curl https://wmxs02bswh.execute-api.ap-northeast-1.amazonaws.com/Prod/hello/
+{"message": "hello world"}(base)
+```
