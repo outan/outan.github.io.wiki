@@ -302,3 +302,12 @@ $ aws cloudformation list-stack-resources --stack-name sam-app-hello-world
 
 An error occurred (ValidationError) when calling the ListStackResources operation: Stack with id sam-app-hello-world does not exist
 ```
+
+S3 bucketやbucket中のものはまだ残る。
+```
+$ aws s3 ls | ag sample-sam-hello-world-outan
+2019-07-25 14:10:46 sample-sam-hello-world-outan
+
+$ aws s3 ls s3://sample-sam-hello-world-outan
+2019-07-25 14:13:50        847 2cf4a877845b58e566c2fd9ceb751b40
+```
