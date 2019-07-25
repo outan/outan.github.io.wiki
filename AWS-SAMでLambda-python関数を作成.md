@@ -293,3 +293,12 @@ curlでリクエストしてみます。
 $ curl https://wmxs02bswh.execute-api.ap-northeast-1.amazonaws.com/Prod/hello/
 {"message": "hello world"}(base)
 ```
+
+## 削除( aws cloudformation delete-stack )
+```
+$ aws cloudformation delete-stack --stack-name sam-app-hello-world
+⇒実行がすぐ終わり、成功したどうかがわからなにようが、しばらく以下のコマンドで確認したら、削除できた。
+$ aws cloudformation list-stack-resources --stack-name sam-app-hello-world
+
+An error occurred (ValidationError) when calling the ListStackResources operation: Stack with id sam-app-hello-world does not exist
+```
