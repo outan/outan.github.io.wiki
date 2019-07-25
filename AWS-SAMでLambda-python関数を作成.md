@@ -1,6 +1,6 @@
 https://www.wakuwakubank.com/posts/640-aws-sam/
 
-
+AWS SAM(Serverless Application Model) は、CloudFormation をサーバーレスアプリケーションで利用しやすくなるように変形したものです。ここでは、sam init で生成されるサンプルアプリケーションをもとに動作確認を行います。( API Gateway のリクエストをトリガーに、Lambda関数 が実行されます。)
 # AWS SAM CLIをインストール
 https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install-mac.html#serverless-sam-cli-install-mac-homebrew
 ```
