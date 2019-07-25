@@ -284,6 +284,9 @@ $ aws cloudformation describe-stacks \
 |  OutputValue|  https://wmxs02bswh.execute-api.ap-northeast-1.amazonaws.com/Prod/hello/   |
 +-------------+----------------------------------------------------------------------------+
 ```
+![image](https://user-images.githubusercontent.com/1635306/61854017-32dd5800-aef8-11e9-9363-e1282dd6c544.png)
+
+
 curlでリクエストしてみます。
 
 ```
