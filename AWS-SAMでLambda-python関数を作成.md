@@ -311,3 +311,33 @@ $ aws s3 ls | ag sample-sam-hello-world-outan
 $ aws s3 ls s3://sample-sam-hello-world-outan
 2019-07-25 14:13:50        847 2cf4a877845b58e566c2fd9ceb751b40
 ```
+
+lambda関数やtemplate.yamlなどのファイルを更新したら、以下の手順で再実行する必要がある。
+```
+$ sam build
+2019-07-26 20:31:50 Building resource 'NotifyBillingToSlackFunction'
+2019-07-26 20:31:50 Running PythonPipBuilder:ResolveDependencies
+2019-07-26 20:31:52 Running PythonPipBuilder:CopySource
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam/build
+Built Template   : .aws-sam/build/template.yaml
+
+Commands you can use next
+=========================
+[*] Invoke Function: sam local invoke
+[*] Package: sam package --s3-bucket <yourbucket>
+
+sam package --output-template-file packaged.yaml --s3-bucket lambda-source-kasumi
+Uploading to cc716a10a7cd7df95d9f5fcf172a7cf0  559476 / 559476.0  (100.00%)
+Successfully packaged artifacts and wrote output template to file packaged.yaml.
+Execute the following command to deploy the packaged template
+aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged.yaml --stack-name <YOUR STACK NAME>
+
+$ sam deploy     --template-file packaged.yaml --stack-name NotifyBillingToSlack --capabilities CAPABILITY_IAM --parameter-overrides SlackWebhookUrl=https://hooks.slack.com/services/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
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - NotifyBillingToSlack
+```
