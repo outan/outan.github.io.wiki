@@ -330,11 +330,15 @@ Commands you can use next
 [*] Invoke Function: sam local invoke
 [*] Package: sam package --s3-bucket <yourbucket>
 
+
+
 sam package --output-template-file packaged.yaml --s3-bucket lambda-source-kasumi
 Uploading to cc716a10a7cd7df95d9f5fcf172a7cf0  559476 / 559476.0  (100.00%)
 Successfully packaged artifacts and wrote output template to file packaged.yaml.
 Execute the following command to deploy the packaged template
 aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged.yaml --stack-name <YOUR STACK NAME>
+
+
 
 $ sam deploy     --template-file packaged.yaml --stack-name NotifyBillingToSlack --capabilities CAPABILITY_IAM --parameter-overrides SlackWebhookUrl=https://hooks.slack.com/services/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
 
