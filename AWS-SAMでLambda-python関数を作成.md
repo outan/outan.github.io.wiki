@@ -39,7 +39,7 @@ billing/
 │   ├── __init__.py
 │   ├── app.py
 │   └── requirements.txt
-├── packaged.yaml
+├── packaged-template.yaml
 ├── template.yaml
 └── tests
     └── unit
@@ -173,33 +173,33 @@ $ aws s3 ls | ag sample-sam-hello-world-outan
 ## パッケージ化してS3にアップロード( sam package )
 ```
 $ sam package \
->     --output-template-file packaged.yaml \
+>     --output-template-file packaged-template.yaml \
 >     --s3-bucket sample-sam-hello-world-outan
 Uploading to 2cf4a877845b58e566c2fd9ceb751b40  847 / 847.0  (100.00%)
-Successfully packaged artifacts and wrote output template to file packaged.yaml.
+Successfully packaged artifacts and wrote output template to file packaged-template.yaml.
 Execute the following command to deploy the packaged template
-aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged.yaml --stack-name <YOUR STACK NAME>
+aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged-template.yaml --stack-name <YOUR STACK NAME>
 ```
 最後のところのcloudfarmation deployコマンドはどういう意味合い？　
 次の段階で、こうやりないさい？
 ```
-aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged.yaml --stack-name <YOUR STACK NAME>
+aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged-template.yaml --stack-name <YOUR STACK NAME>
 ```
 
 ```
 $ aws s3 ls s3://sample-sam-hello-world-outan
 2019-07-25 14:13:50        847 2cf4a877845b58e566c2fd9ceb751b40
 
-$ lsal packaged.yaml
-12908350606 -rw-r--r--  1 outan  staff  -  1.0K  7 25 14:13:50 2019 packaged.yaml
+$ lsal packaged-template.yaml
+12908350606 -rw-r--r--  1 outan  staff  -  1.0K  7 25 14:13:50 2019 packaged-template.yaml
 
 $ aws cloudformation list-stacks　⇒なにもない。
 ```
-S3上ではlambdaのsourcecodeのみで、 生成されていたcloudfarmationようtemplate packaged.yamlはローカルに生成されていた。
+S3上ではlambdaのsourcecodeのみで、 生成されていたcloudfarmationようtemplate packaged-template.yamlはローカルに生成されていた。
 
 ## デプロイ( sam deploy )
 ```
-$ aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged.yaml --stack-name sam-app-hello-world --capabilities CAPABILITY_IAM
+$ aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged-template.yaml --stack-name sam-app-hello-world --capabilities CAPABILITY_IAM
 
 Waiting for changeset to be created..
 Waiting for stack create/update to complete
@@ -332,15 +332,15 @@ Commands you can use next
 
 
 
-sam package --output-template-file packaged.yaml --s3-bucket lambda-source-kasumi
+sam package --output-template-file packaged-template.yaml --s3-bucket lambda-source-kasumi
 Uploading to cc716a10a7cd7df95d9f5fcf172a7cf0  559476 / 559476.0  (100.00%)
-Successfully packaged artifacts and wrote output template to file packaged.yaml.
+Successfully packaged artifacts and wrote output template to file packaged-template.yaml.
 Execute the following command to deploy the packaged template
-aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged.yaml --stack-name <YOUR STACK NAME>
+aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged-template.yaml --stack-name <YOUR STACK NAME>
 
 
 
-$ sam deploy     --template-file packaged.yaml --stack-name NotifyBillingToSlack --capabilities CAPABILITY_IAM --parameter-overrides SlackWebhookUrl=https://hooks.slack.com/services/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
+$ sam deploy     --template-file packaged-template.yaml --stack-name NotifyBillingToSlack --capabilities CAPABILITY_IAM --parameter-overrides SlackWebhookUrl=https://hooks.slack.com/services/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
 
 Waiting for changeset to be created..
 Waiting for stack create/update to complete
