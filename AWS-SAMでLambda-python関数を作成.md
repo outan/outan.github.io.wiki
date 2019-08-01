@@ -312,7 +312,8 @@ $ aws s3 ls s3://sample-sam-hello-world-outan
 2019-07-25 14:13:50        847 2cf4a877845b58e566c2fd9ceb751b40
 ```
 
-lambda関数やtemplate.yamlなどのファイルを更新したら、以下の手順で再実行する必要がある。
+## 更新
+lambda関数やtemplate.yamlなどのファイルを更新したら、以下の手順で再実行する必要がある。(template.ymlをベースにbuildする)
 ```
 $ sam build
 2019-07-26 20:31:50 Building resource 'NotifyBillingToSlackFunction'
