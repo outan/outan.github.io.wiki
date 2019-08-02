@@ -51,7 +51,7 @@ billing/
 # template.yaml(SAMテンプレート)
 
 CodeUri プロパティへデプロイメントパッケージに含ませたいLambda関数への相対パスを指定したほうがよい。
-じゃないと、lambda関数更新せず、 SAMテンプレートだけ更新する場合は、SAMテンプレートもS3のプロイメントパッケージに含まれて、 cloudformationのほうでlambda関数を更新してしまう。
+じゃないと、lambda関数更新せず、 SAMテンプレートだけ更新する場合は、SAMテンプレートもS3のプロイメントパッケージに含まれて、 cloudformationのほうでlambda関数を更新してしまう。    
 https://dev.classmethod.jp/cloud/aws/understanding-codeuri-property-and-deployment-package-in-serverless-application-model/
 
 ```
