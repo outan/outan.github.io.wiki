@@ -178,6 +178,8 @@ $ aws s3 ls | ag sample-sam-hello-world-outan
 ```
 
 ## パッケージ化してS3にアップロード( sam package )
+sam packegeの代わりに、aws cloudformation packageでも実行できる。
+https://dev.classmethod.jp/cloud/aws/understanding-codeuri-property-and-deployment-package-in-serverless-application-model/
 ```
 $ sam package \
 >     --output-template-file packaged-template.yaml \
