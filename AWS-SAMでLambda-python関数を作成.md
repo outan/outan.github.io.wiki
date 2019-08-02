@@ -198,6 +198,7 @@ $ aws cloudformation list-stacks　⇒なにもない。
 S3上ではlambdaのsourcecodeのみで、 生成されていたcloudfarmationようtemplate packaged-template.yamlはローカルに生成されていた。
 
 ## デプロイ( sam deploy )
+stack-nameは任意でかまいませんが、その名前でAPI GatewayのAPIやLamabda関数の接頭辞になる。
 ```
 $ aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged-template.yaml --stack-name sam-app-hello-world --capabilities CAPABILITY_IAM
 
