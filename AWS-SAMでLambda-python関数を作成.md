@@ -46,9 +46,14 @@ billing/
         ├── __init__.py
         └── test_handler.py
 ```
-billingというプロジェクト名で作ったのですが、 hello_worldのsample残る。
+※billingというプロジェクト名で作ったのですが、 hello_worldのsample残る。
 
 # template.yaml(SAMテンプレート)
+
+CodeUri プロパティへデプロイメントパッケージに含ませたいLambda関数への相対パスを指定したほうがよい。
+じゃないと、lambda関数更新せず、 SAMテンプレートだけ更新する場合は、SAMテンプレートもS3のプロイメントパッケージに含まれて、 cloudformationのほうでlambda関数を更新してしまう。
+https://dev.classmethod.jp/cloud/aws/understanding-codeuri-property-and-deployment-package-in-serverless-application-model/
+
 ```
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
