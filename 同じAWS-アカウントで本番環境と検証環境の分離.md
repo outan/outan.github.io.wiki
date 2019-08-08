@@ -71,7 +71,7 @@ resourcesの部分がありますが、それはjobのarnになり、jobテン�
 #### １．queueで区別
 本番環境用のqueueと検証環境用のqueueを独立させる
 #### 2.userMetadataで区別
-**shop_id: **
+** shop_id: **
 * 検証用:3
 * 本番用:1,2,...    
 ⇒この方法は今後他店舗展開する場合、shop_idが増えて、いちいち全部こちらに記入する必要があり、メンテナンス性はよくない。    
@@ -94,6 +94,8 @@ resourcesの部分がありますが、それはjobのarnになり、jobテン�
   }
 }
 ```
+※ userMetadataにstageの環境情報を設置する案もありますが、新しいmetadataを入れる必要があるので、手間かかる。    
+https://docs.aws.amazon.com/ja_jp/mediaconvert/latest/ug/tagging-jobs.html
 
 ### 結論
 queueで区別したほうが運用的に楽です。
