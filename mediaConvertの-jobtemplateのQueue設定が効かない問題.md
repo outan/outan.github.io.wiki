@@ -7,6 +7,7 @@
 
 
 ### python SDKからJoBTemplateを呼び出す場合の動作
+https://qiita.com/gion/items/80a63d242663ea6259de
 * queueを指定しない：　なぜかdefaultのQueueが使われる
 * queueを明確に他のqueueを指定する：　新しいqueueが使われる。
 
