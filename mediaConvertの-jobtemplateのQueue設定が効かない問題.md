@@ -34,9 +34,12 @@ def make_settings(bucket, key):
 ※"FileInput": f"s3://{bucket}/{key}"中にfという文字列はf文字列による文字列への変数展開である。    
 https://www.headboost.jp/python-strings-variables/
 
+
+#### Queueに関する説明
 https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/mediaconvert.html#MediaConvert.Client.create_job
 > Queue (string) -- Optional. When you create a job, you can specify a queue to send it to. If you don't specify, the job will go to the default queue. For more about queues, see the User Guide topic at http://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html.
 
+#### Job templatesについて
 https://docs.aws.amazon.com/mediaconvert/latest/ug/what-is.html
 
 `Job templates
