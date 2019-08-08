@@ -30,3 +30,17 @@ def process(video_directory):
 > glob()メソッドはパスのリストを生成する。
 > ファイルやディレクトリが少なければ特に気にする必要はないが、抽出したパスをfor文などで処理する場合は、リストではなくイテレータを使ったほうがメモリ使用量が抑えられる。
 > iglob()を使うとイテレータが返される。引数はglob()と同じでrecursiveも使える。
+
+
+### 正規表現でsplit済みのファイルを除外
+https://techplay.jp/column/463
+
+*-01.mkvのようなパターンを除外する    
+pattern = r'-\d{2}\.mkv$'    
+re.search(pattern, p)
+
+> （１）match関数：re.match(pattern, string, flags=0)
+> 任意文字列の“先頭”で正規表現パターンにマッチした場合、対応するマッチオブジェクトを返します。    
+> （２）search関数：re.search(pattern, string, flags=0)
+> 任意文字列全体を走査し、正規表現パターンがマッチする最初の場所を探し、対応する マッチオブジェクト を返します。
+
