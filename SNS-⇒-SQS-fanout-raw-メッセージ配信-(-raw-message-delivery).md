@@ -22,3 +22,6 @@ s3⇒SQSのイベント と S3⇒SNS⇒SQS のメッセージフォーマット�
 SNS topicをsubscibeするsqsを設定する時に、[Enable raw message delivery] optionを有効にする
 
 ![image](https://user-images.githubusercontent.com/1635306/63004099-908c1100-beb4-11e9-9d4f-e0e9afc5885c.png)
+
+https://docs.aws.amazon.com/ja_jp/sns/latest/dg/sns-large-payload-raw-message-delivery.html    
+`Amazon SQS エンドポイントに対する raw メッセージ配信を有効にすると、Amazon SNS メタデータは含まれず、発行されたメッセージはサブスクライブされた Amazon SQS エンドポイントにそのまま配信されます。`
