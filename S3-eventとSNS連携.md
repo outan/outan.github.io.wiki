@@ -35,3 +35,27 @@
   ]
 }
 ```
+
+conditionの部分にArnLikeを追加しても解決できない。
+```
+"Condition": {
+  "StringEquals": {
+    "AWS:SourceOwner": "451463992757"
+  },
+  "ArnLike": {
+    "AWS:SourceArn": "arn:aws:s3:*:*:*"
+  }
+}
+```
+
+SourceOwnerの部分に削除したら解決できた。⇒SourceOwnerがあるとなぜかだめでしょうか。原因はよくわからん。
+```
+"Condition": {
+  "ArnLike": {
+    "AWS:SourceArn": "arn:aws:s3:*:*:*"
+  }
+}
+```
+https://confrage.jp/javaからs3にアップロードしてsnsを使ってメールを送信/
+
+https://dev.classmethod.jp/cloud/aws/crossaccount-lambda-subscribing-sns-topic/
