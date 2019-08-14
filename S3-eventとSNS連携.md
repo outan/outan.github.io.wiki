@@ -56,6 +56,9 @@ SourceOwnerの部分に削除したら解決できた。⇒SourceOwnerがある�
   }
 }
 ```
+
 https://confrage.jp/javaからs3にアップロードしてsnsを使ってメールを送信/
+
+https://forums.aws.amazon.com/thread.jspa?threadID=229533
 
 https://dev.classmethod.jp/cloud/aws/crossaccount-lambda-subscribing-sns-topic/
