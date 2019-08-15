@@ -63,3 +63,22 @@ subsegment.close();
 ```
 ![image](https://user-images.githubusercontent.com/1635306/63073870-a3aae980-bf65-11e9-818f-4be3e7d25eb4.png)
 
+※仕様であるかどうかはわかりませんが、複数のawaitまたがる場合は、トレースできないようです。    
+トレースできる： 
+```
+const subsegmentMysqlQuery = AWSXRay.getSegment().addNewSubsegment('mysql_query');
+const resultInsert = await connection.query(sql);
+console.log(resultInsert);
+subsegmentMysqlQuery.close();
+```
+
+トレースできないよう    
+```
+const subsegmentMysqlQuery = AWSXRay.getSegment().addNewSubsegment('mysql_query');
+const resultInsert = await connection.query(sql);
+console.log(resultInsert);
+
+const resultSelect = await connection.query('SELECT * from ' + process.env['DATABASE_TABLE'] + ' where id = LAST_INSERT_ID()');
+console.log('SELECT is Success!');
+subsegmentMysqlQuery.close();
+```
