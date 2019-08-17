@@ -136,6 +136,7 @@ bucket = s3.Bucket('takeya')
 bucket.object_versions.filter(Prefix='logs/').all().delete()
 ```
 
+http://boto.cloudhackers.com/en/latest/ref/s3.html
 prefix='logs/'を指定
 ```
 import boto
