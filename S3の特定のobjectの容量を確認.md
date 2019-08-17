@@ -66,6 +66,7 @@ aws s3 lsよりは lasteModefied、 storeageClassなども取得できる。そ�
 
 https://qiita.com/iery/items/73a4412395aeeed63757
 
+--query 'Contents[?contains(Key, `"ACCC8E9F20D8"`)]でファイフ名で絞り込む。
 ```
 aws s3api list-objects --bucket kasumi-dev --prefix 'original' --query 'Contents[?contains(Key, `"ACCC8E9F20D8"`)][Size]' | awk '{i+=$1}END{print i/1024/1024/1024}'
 955.818
