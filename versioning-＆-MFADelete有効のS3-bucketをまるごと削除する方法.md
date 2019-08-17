@@ -111,8 +111,14 @@ for key in bucket.list_versions():
         keys = []
         print("Another 1000 done.... {n} chunks so far".format(n=chunk_counter))
 
+bucket.delete_keys(keys)
+print("Last {k} done.... {n} chunks so far".format(k=len(keys),n=chunk_counter+1))
 #bucket.delete() #as per usual uncomment if you're sure!
 ```
+⇒for loop終わった後、bucket.delete_keys(keys)を実行しないと、最後の1000未満のobjectが削除対象にはならない。
+
+
+
 ```
 python delete_object_versions2.py
 Another 1000 done.... 1 chunks so far
@@ -153,6 +159,9 @@ for key in bucket.list_versions(prefix='logs/'):
         chunk_counter += 1
         keys = []
         print("Another 1000 done.... {n} chunks so far".format(n=chunk_counter))
+
+bucket.delete_keys(keys)
+print("Last {k} done.... {n} chunks so far".format(k=len(keys),n=chunk_counter+1))
 
 #bucket.delete() #as per usual uncomment if you're sure!
 ```
