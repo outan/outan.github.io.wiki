@@ -91,6 +91,7 @@ bucket.object_versions.all().delete()
 ```
 Works fine also for very large amounts of object versions, although it might take some time in that case.
 実行してもなにも表示せず、どれぐらい削除できたのかは進捗がわからない。
+**boto3.set_stream_loggerを追加すると、ログが表示できるようになるが、うざい。**
 
 
 方法２：
