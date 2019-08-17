@@ -70,6 +70,8 @@ aws s3api get-bucket-versioning --bucket takeya-rep
 ```
 
 
+削除：
+versionidを指定しないと、削除できない。
 ```
 aws s3 rb s3://takeya-rep --force
 remove_bucket failed: s3://takeya-rep An error occurred (BucketNotEmpty) when calling the DeleteBucket operation: The bucket you tried to delete is not empty. You must delete all versions in the bucket.
@@ -77,4 +79,78 @@ remove_bucket failed: s3://takeya-rep An error occurred (BucketNotEmpty) when ca
 aws s3 rm --recursive s3://takeya-rep
 ```
 
+https://stackoverflow.com/questions/29809105/how-do-i-delete-a-versioned-bucket-in-aws-s3-using-the-cli
+方法１
+```
+#!/usr/bin/env python
+import boto3
 
+s3 = boto3.resource('s3')
+bucket = s3.Bucket('your-bucket-name')
+bucket.object_versions.all().delete()
+```
+Works fine also for very large amounts of object versions, although it might take some time in that case.
+実行してもなにも表示せず、どれぐらい削除できたのかは進捗がわからない。
+
+
+方法２：
+```
+import boto
+
+s3 = boto.connect_s3()
+bucket = s3.get_bucket("your-bucket-name-here")
+
+chunk_counter = 0 #this is simply a nice to have
+keys = []
+for key in bucket.list_versions():
+    keys.append(key)
+    if len(keys) > 1000:
+        bucket.delete_keys(keys)
+        chunk_counter += 1
+        keys = []
+        print("Another 1000 done.... {n} chunks so far".format(n=chunk_counter))
+
+#bucket.delete() #as per usual uncomment if you're sure!
+```
+```
+python delete_object_versions2.py
+Another 1000 done.... 1 chunks so far
+Another 1000 done.... 2 chunks so far
+Another 1000 done.... 3 chunks so far
+Another 1000 done.... 4 chunks so far
+Another 1000 done.... 5 chunks so far
+Another 1000 done.... 6 chunks so far
+...
+```
+
+### prefix指定で、一部のobject version 削除
+.filter(Prefix='logs/')を追加：
+```
+#!/usr/bin/env python
+import boto3
+#boto3.set_stream_logger()
+
+s3 = boto3.resource('s3')
+bucket = s3.Bucket('takeya')
+bucket.object_versions.filter(Prefix='logs/').all().delete()
+```
+
+prefix='logs/'を指定
+```
+import boto
+
+s3 = boto.connect_s3()
+bucket = s3.get_bucket("takeya")
+
+chunk_counter = 0 #this is simply a nice to have
+keys = []
+for key in bucket.list_versions(prefix='logs/'):
+    keys.append(key)
+    if len(keys) > 1000:
+        bucket.delete_keys(keys)
+        chunk_counter += 1
+        keys = []
+        print("Another 1000 done.... {n} chunks so far".format(n=chunk_counter))
+
+#bucket.delete() #as per usual uncomment if you're sure!
+```
