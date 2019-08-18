@@ -151,3 +151,8 @@ $ bash getAllBucketSize.sh
 　　scorer：27.71GB
 　　takeya：0MB
 ```
+
+※start_time=`echo "$now - 86400" | bc`の部分は24時間以上に指定する場合は、  
+同じbucketは複数のdatapointを取得する場合は、上記のプログラムはエラーが発生する。  
+(bucket_sizeには同じ数字が複数があり、以下の計算にエラーが発生)  
+${bucket_size} / 1024 / 1024 や　${bucket_size} >= 1000  
