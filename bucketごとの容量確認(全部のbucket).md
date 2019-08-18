@@ -247,3 +247,22 @@ real	7m30.298s
 user	2m51.690s
 sys	0m6.368s
 ```
+
+# python + cloudwatch metrics
+https://boto3.amazonaws.com/v1/documentation/api/latest/guide/cw-example-metrics.html
+```
+$ cat getAllBucketSizeCloudwath.py
+import boto3
+
+# Create CloudWatch client
+cloudwatch = boto3.client('cloudwatch')
+
+# List metrics through the pagination interface
+paginator = cloudwatch.get_paginator('list_metrics')
+for response in paginator.paginate(Dimensions=[{'Name': 'BucketName', 'Value': 'entrance-nexway'},{'Name': 'StorageType','Value': 'GlacierObjectOverhead'}],
+                                   MetricName='BucketSizeBytes',
+                                   Namespace='AWS/S3'):
+    print(response['Metrics'])
+```
+動作は未確認
+
