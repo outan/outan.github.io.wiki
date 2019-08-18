@@ -30,7 +30,7 @@ head ACCC8E9F20D8.txt
 object容量の単位はMBもあるし、GBもある。エクセスにコピーして、加工する必要があるので、手間がかかる。
 
 
-### aws s3 ls + grep + awsk
+### aws s3 ls + grep + awk
 awkでファイルサイズを合計(--human-readable指定せず、全部byteで表示して、awkで集計)
 https://uncho.clarus.jp/post/2010/01/06/01/
 ```
