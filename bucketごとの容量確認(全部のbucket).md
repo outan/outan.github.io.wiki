@@ -1,0 +1,153 @@
+https://dev.classmethod.jp/cloud/aws/sugano-003-s3/
+
+```
+#!/bin/sh
+ 
+# デフォルトリージョンを指定
+REGION="ap-northeast-1"
+ 
+# 集計開始日時
+start_time="2019-08-16T00:00:00Z"
+# 集計終了日時
+end_time="2019-08-16T23:59:59Z"
+# 集計単位
+period=86400 #1日
+ 
+# アクセスキー等をexport
+export AWS_ACCESS_KEY_ID=【アクセスキー】
+export AWS_SECRET_ACCESS_KEY=【シークレットアクセスキー】
+export AWS_DEFAULT_REGION=${REGION}
+ 
+echo "　●バケット別のデータ保存量"
+ 
+# バケット一覧を取得
+bucket_name_list=(`aws s3 ls | sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} //g'`)
+ 
+# バケット名の配列でループ
+for bucket_name in ${bucket_name_list[@]}
+do
+  # バケットのリージョン情報を取得
+  region_info=`aws s3api get-bucket-location --bucket ${bucket_name}`
+  # バケットのリージョン名を取得
+  region_name=`echo ${region_info} | jq -r '.LocationConstraint'`
+ 
+  # us-east-1の場合、nullが返ってくるので上書き
+  if [ ${region_name} == null ]
+  then
+    region_name="us-east-1"
+  fi
+ 
+  # eu-west-1の場合、EUが返ってくるので上書き
+  if [ ${region_name} == "EU" ]
+  then
+    region_name="eu-west-1"
+  fi
+ 
+  # バケット指定で容量を取得
+  bucket_size_info=`aws cloudwatch get-metric-statistics --region ${region_name} --namespace AWS/S3 --metric-name BucketSizeBytes --dimensions Name=BucketName,Value=${bucket_name} Name=StorageType,Value=StandardStorage --statistics Sum --start-time ${start_time} --end-time ${end_time} --period ${period}`
+ 
+  # バケットの容量を取得
+  bucket_size=`echo ${bucket_size_info} | jq -r '.Datapoints[].Sum'`
+  # 単位をMBに
+  unit="MB"
+  bucket_size=`echo "scale=2; ${bucket_size} / 1024 / 1024" | bc`
+  # 小数点以下の場合は0を付ける
+  bucket_size=`echo ${bucket_size} | sed -E 's/^[.]/0./'`
+ 
+  # 1024MB以上だったら単位をGBに
+  if [ `echo "${bucket_size} >= 1000" | bc` == 1 ]
+  then
+    unit="GB"
+    bucket_size=`echo "scale=2; ${bucket_size} / 1024" | bc`
+  fi
+ 
+  # バケット名と使用量を表示
+  echo "　　${bucket_name}：${bucket_size}${unit}"
+ 
+done
+```
+
+### バケット一覧を取得する部分：
+以下の２つの方法ある:
+```
+bucket_name_list=(`aws s3 ls | sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2} //g'`)
+
+bucket_name_list=`aws s3 ls | awk '{print $3}'`
+```
+
+```
+$ bash getAllBucketSize.sh
+　$ bash getAllBucketSize.sh
+　●バケット別のデータ保存量
+　　elasticbeanstalk-ap-northeast-1-451463992757：26.97MB
+　　entrance-nexway：176.47GB
+　　kasumi-dev：5308.51GB
+　　lambda-source-kasumi：11.73MB
+　　nex-cloudtrail：383.81MB
+　　osaka-20190209：63.10GB
+(standard_in) 1: parse error
+　　outantest：MB
+　　outanwangobjectlocktest：1.46MB
+　　rekognition-video-mozo：291.50GB
+　　sampleauth-outan：0.02MB
+　　scorer：27.71GB
+　　takeya：10.95MB
+```
+outantestバケットは指定した期間にdatapointが存在していなかったので、　${bucket_size} / 1024 / 1024などの計算でエラーが発生した。
+
+### bucket_sizeの修正：
+bucket_size取得後、nullの場合は、0に置き換える処理を追加
+
+```
+bucket_size=`echo $bucket_size_info | jq -r '.Datapoints[].Sum'
+if [ -z "$bucket_size" ];then
+　bucket_size=0
+fi
+```
+
+```
+$ bash getAllBucketSize.sh
+　●バケット別のデータ保存量
+　　elasticbeanstalk-ap-northeast-1-451463992757：26.97MB
+　　entrance-nexway：176.47GB
+　　kasumi-dev：5308.51GB
+　　lambda-source-kasumi：11.73MB
+　　nex-cloudtrail：383.81MB
+　　osaka-20190209：63.10GB
+　　outantest：0MB
+　　outanwangobjectlocktest：1.46MB
+　　rekognition-video-mozo：291.50GB
+　　sampleauth-outan：0.02MB
+　　scorer：27.71GB
+　　takeya：10.95MB
+```
+
+### start_timeとend_timeを修正
+```
+#start_time="2019-08-16T00:00:00Z"
+# 集計終了日時
+#end_time="2019-08-16T23:59:59Z"
+```
+
+```
+now=$(date +%s)
+start_time=`echo "$now - 86400" | bc`
+end_time=$now
+```
+
+```
+$ bash getAllBucketSize.sh
+　●バケット別のデータ保存量
+　　elasticbeanstalk-ap-northeast-1-451463992757：0MB
+　　entrance-nexway：177.03GB
+　　kasumi-dev：5503.17GB
+　　lambda-source-kasumi：11.73MB
+　　nex-cloudtrail：383.59MB
+　　osaka-20190209：63.10GB
+　　outantest：0MB
+　　outanwangobjectlocktest：1.46MB
+　　rekognition-video-mozo：132.82GB
+　　sampleauth-outan：0.02MB
+　　scorer：27.71GB
+　　takeya：0MB
+```
