@@ -98,6 +98,29 @@ bash getBucketSize.sh takeya us-west-2
     "Datapoints": []
 }
 
+start_timeとend_timeを以下のように修正したほうが良さそう。
+```
+start_time=`date -d "1 day ago" "+%Y-%m-%dT00:00:00Z"`
+end_time=`date "+%Y-%m-%dT00:00:00Z"`
+```
+macbookではエラーになり、ubuntuでは問題ない。  
+**macbook**
+```
+$ start_time=`date -d "1 day ago" "+%Y-%m-%dT00:00:00Z"`
+usage: date [-jnRu] [-d dst] [-r seconds] [-t west] [-v[+|-]val[ymwdHMS]] ...
+            [-f fmt date | [[[mm]dd]HH]MM[[cc]yy][.ss]] [+format]
+```
+
+**ubuntu:**
+```
+$ start_time=`date -d "1 day ago" "+%Y-%m-%dT00:00:00Z"`
+$ end_time=`date "+%Y-%m-%dT00:00:00Z"`
+$ echo $start_time
+2019-08-17T00:00:00Z
+$ echo $end_time
+2019-08-18T00:00:00Z
+```
+
 ### cloudwatch GUI
 やはりGUIで一目瞭然、StorageTypeごとの容量も確認できる。
 ![image](https://user-images.githubusercontent.com/1635306/63208116-641e0200-c10b-11e9-8930-45f4858dd395.png)
