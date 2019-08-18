@@ -1,3 +1,14 @@
+https://www.magtranetwork.com/aws/check_s3_total_objects_size_and_number.html
+
+Amazon S3に保存されているバケット毎ののオブジェクト容量、オブジェクト数を知る方法は大きく分けて下記の2つの方法があります。
+
+* CloudWatchのメトリクスであるS3ストレージメトリクスのBucketSizeBytes、NumberOfObjectsを参照する。
+* AWS CLIでS3のバケット配下のオブジェクトに対して再帰的に容量と数を集計する。
+
+ただ、CloudWatchのメトリクスは自動的に集計してくれるというメリットの一方で1日に1回の集計結果しか表示されないというデメリットがあるため、リアルタイムで容量やオブジェクト数を知りたい場合は使用できません。
+
+
+
 https://serverfault.com/questions/84815/how-can-i-get-the-size-of-an-amazon-s3-bucket
 
 ## aws s3 ls
