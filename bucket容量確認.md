@@ -101,3 +101,6 @@ bash getBucketSize.sh takeya us-west-2
 ### cloudwatch GUI
 やはりGUIで一目瞭然、StorageTypeごとの容量も確認できる。
 ![image](https://user-images.githubusercontent.com/1635306/63208116-641e0200-c10b-11e9-8930-45f4858dd395.png)
+
+バケットの容量を計算するにはstorageType毎に容量を取得する必要がある。  
+バケットの中のファイル数は--metric-name NumberOfObjects Name=StorageType,Value=AllStorageTypesで取得できる。
