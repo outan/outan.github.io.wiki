@@ -1,3 +1,4 @@
+# cloudwatch get-metric-statistics cli
 https://dev.classmethod.jp/cloud/aws/sugano-003-s3/
 
 ```
@@ -165,3 +166,84 @@ end_time=`date "+%Y-%m-%dT00:00:00Z"`
 ```
 macbookではエラーになり、ubuntuでは問題。
 
+
+# python
+## bot2
+https://gist.github.com/robinkraft/2667939
+```
+$ cat getAllBucketSize.py
+import boto
+import boto.s3.connection
+conn = boto.connect_s3()
+for bucket in conn.get_all_buckets():
+  name = bucket.name
+  total_size = 0
+  for key in bucket:
+    total_size += key.size / 1024 /1024
+  unit = "MB"
+  if total_size > 1024:
+    total_size = total_size /1024
+    unit = "GB"
+  print("Bucket Name:" ,name, "Size: ",round(total_size,1) ,unit)
+```
+
+```
+$ time python getAllBucketSize.py
+Bucket Name: elasticbeanstalk-ap-northeast-1-451463992757 Size:  0 MB
+Bucket Name: entrance-nexway Size:  176.6 GB
+Bucket Name: kasumi-dev Size:  5524.5 GB
+Bucket Name: lambda-source-kasumi Size:  11.7 MB
+Bucket Name: nex-cloudtrail Size:  370.9 MB
+Bucket Name: osaka-20190209 Size:  61.9 GB
+Bucket Name: outantest Size:  0 MB
+Bucket Name: outanwangobjectlocktest Size:  1.5 MB
+Bucket Name: rekognition-video-mozo Size:  132.1 GB
+Bucket Name: sampleauth-outan Size:  0.0 MB
+Bucket Name: scorer Size:  27.7 GB
+Bucket Name: takeya Size:  692.1 MB
+
+real	5m9.744s
+user	0m41.662s
+sys	0m4.853s
+```
+
+## bot3
+https://qiita.com/oliverSI_/items/f1feb27881eace14c716
+
+https://boto3.amazonaws.com/v1/documentation/api/latest/guide/collections.html
+```
+$ cat getAllBucketSizeBot3.py
+import boto3
+
+s3 = boto3.resource('s3')
+
+for bucket in s3.buckets.all():
+  bucket_size = 0
+  for object in bucket.objects.all():
+    bucket_size += object.size /1024 /1024
+  unit = "MB"
+  if bucket_size > 1024:
+    bucket_size = bucket_size / 1024
+    unit = "GB"
+  print("Bucket Name:" ,bucket.name, "Size: ",round(bucket_size,2) ,unit)
+```
+
+```
+$ time python getAllBucketSizeBot3.py
+Bucket Name: elasticbeanstalk-ap-northeast-1-451463992757 Size:  0 MB
+Bucket Name: entrance-nexway Size:  176.59 GB
+Bucket Name: kasumi-dev Size:  5527.77 GB
+Bucket Name: lambda-source-kasumi Size:  11.74 MB
+Bucket Name: nex-cloudtrail Size:  371.04 MB
+Bucket Name: osaka-20190209 Size:  61.86 GB
+Bucket Name: outantest Size:  0 MB
+Bucket Name: outanwangobjectlocktest Size:  1.46 MB
+Bucket Name: rekognition-video-mozo Size:  132.12 GB
+Bucket Name: sampleauth-outan Size:  0.03 MB
+Bucket Name: scorer Size:  27.68 GB
+Bucket Name: takeya Size:  692.08 MB
+
+real	7m30.298s
+user	2m51.690s
+sys	0m6.368s
+```
