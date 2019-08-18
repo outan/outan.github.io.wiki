@@ -98,7 +98,10 @@ bash getBucketSize.sh takeya us-west-2
     "Datapoints": []
 }
 
-start_timeとend_timeを以下のように修正したほうが良さそう。
+
+start_timeとend_timeを以下のように修正したほうが良さそう。  
+https://hacknote.jp/archives/37778/
+
 ```
 start_time=`date -d "1 day ago" "+%Y-%m-%dT00:00:00Z"`
 end_time=`date "+%Y-%m-%dT00:00:00Z"`
