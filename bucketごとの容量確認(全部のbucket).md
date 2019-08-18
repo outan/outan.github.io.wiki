@@ -167,7 +167,7 @@ end_time=`date "+%Y-%m-%dT00:00:00Z"`
 macbookではエラーになり、ubuntuでは問題。
 
 
-# python
+# python bot S3 回帰的に計算
 ## bot2
 https://gist.github.com/robinkraft/2667939
 ```
