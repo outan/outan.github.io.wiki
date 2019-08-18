@@ -156,3 +156,12 @@ $ bash getAllBucketSize.sh
 同じbucketは複数のdatapointを取得する場合は、上記のプログラムはエラーが発生する。  
 (bucket_sizeには同じ数字が複数があり、以下の計算にエラーが発生)  
 ${bucket_size} / 1024 / 1024 や　${bucket_size} >= 1000  
+
+### start_timeとend_timeを修正
+https://hacknote.jp/archives/37778/
+```
+start_time=`date -d "1 day ago" "+%Y-%m-%dT00:00:00Z"`
+end_time=`date "+%Y-%m-%dT00:00:00Z"`
+```
+macbookではエラーになり、ubuntuでは問題。
+
