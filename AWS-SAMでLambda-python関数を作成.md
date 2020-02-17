@@ -131,8 +131,15 @@ REPORT RequestId: 98d4b1fa-0179-43ee-b01e-a15b47c76527 Duration: 9 ms Billed Dur
 {"statusCode": 200, "body": "{\"message\": \"hello world\"}"}
 ```
 
-※lambci/lambda:python3.6 Docker containerがダウンロードされたようですが、 docker psでは確認できないようです。
+container自体は常時起動ではないため(上記は9msしか実行していない)、doker psでは一瞬しか確認取れない(なぜかdocker ps -aでも残らないのか？)
+```
+docker images | ag lambci/lambda
+lambci/lambda   python3.6           257629d14281        10 days ago         477MB
 
+docker ps -a
+CONTAINER ID  IMAGE                    COMMAND                  CREATED       STATUS        PORTS                                      NAMES
+954f83992030  lambci/lambda:python3.8  "/var/rapid/init --b…"   1 second ago  Created   objective_hermann
+```
 
 ## 総合テスト：ローカルAPI Gateway利用( sam local start-api )
 SAM CLI can also emulate your application's API  
