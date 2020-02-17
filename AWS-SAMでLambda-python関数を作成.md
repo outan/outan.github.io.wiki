@@ -366,14 +366,14 @@ Commands you can use next
 [*] Invoke Function: sam local invoke
 [*] Package: sam package --s3-bucket <yourbucket>
 
-ロケール環境に必要なpythonがinstallされていない場合は、buildが失敗する。 
-```
+追記：ロケール環境に必要なpythonがinstallされていない場合は、buildが失敗する。 
 sam build
 Building resource 'HelloWorldFunction'
 
 Build Failed
 Error: PythonPipBuilder:Validation - Binary validation failed for python, searched for python in following locations  : ['/Users/outan/.pyenv/versions/anaconda3-2018.12/bin/python', '/Users/outan/.pyenv/shims/python', '/usr/local/bin/python', '/usr/bin/python'] which did not satisfy constraints for runtime: python3.8. Do you have python for runtime: python3.8 on your PATH?
 
+--use-containerでbuildできる。
 sam build --use-container
 Starting Build inside a container
 Building resource 'HelloWorldFunction'
@@ -401,13 +401,12 @@ total 8
 ```
 
 
-
+```
 sam package --output-template-file packaged-template.yaml --s3-bucket lambda-source-kasumi
 Uploading to cc716a10a7cd7df95d9f5fcf172a7cf0  559476 / 559476.0  (100.00%)
 Successfully packaged artifacts and wrote output template to file packaged-template.yaml.
 Execute the following command to deploy the packaged template
 aws cloudformation deploy --template-file /Users/outan/workspace/aws/billing/packaged-template.yaml --stack-name <YOUR STACK NAME>
-
 
 
 $ sam deploy     --template-file packaged-template.yaml --stack-name NotifyBillingToSlack --capabilities CAPABILITY_IAM --parameter-overrides SlackWebhookUrl=https://hooks.slack.com/services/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
