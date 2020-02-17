@@ -342,6 +342,14 @@ $ aws s3 ls s3://sample-sam-hello-world-outan
 
 ## 更新
 lambda関数やtemplate.yamlなどのファイルを更新したら、以下の手順で再実行する必要がある。(template.ymlをベースにbuildする)
+buildの目的：
+https://dev.classmethod.jp/cloud/aws/aws-sam-simplifies-deployment/
+HelloWorldFunctionディレクトリ以下 = Built Artifacts：
+hello_world 以下のpythonファイルと、そこで使われるパッケージのファイル群がダウンロードされています。
+template.yaml = Built Template：
+カレントディレクトリ（アプリケーションルートディレクトリ）に存在した template.yaml が変換されたものです。
+
+
 ```
 $ sam build
 2019-07-26 20:31:50 Building resource 'NotifyBillingToSlackFunction'
@@ -357,6 +365,40 @@ Commands you can use next
 =========================
 [*] Invoke Function: sam local invoke
 [*] Package: sam package --s3-bucket <yourbucket>
+
+ロケール環境に必要なpythonがinstallされていない場合は、buildが失敗する。 
+```
+sam build
+Building resource 'HelloWorldFunction'
+
+Build Failed
+Error: PythonPipBuilder:Validation - Binary validation failed for python, searched for python in following locations  : ['/Users/outan/.pyenv/versions/anaconda3-2018.12/bin/python', '/Users/outan/.pyenv/shims/python', '/usr/local/bin/python', '/usr/bin/python'] which did not satisfy constraints for runtime: python3.8. Do you have python for runtime: python3.8 on your PATH?
+
+sam build --use-container
+Starting Build inside a container
+Building resource 'HelloWorldFunction'
+
+Fetching lambci/lambda:build-python3.8 Docker container image →新しいlambci/lambda:build-python3.8のimageをダンロード
+Mounting /Users/outan/workspace/aws/uriba-watch-sam/hello_world as /tmp/samcli/source:ro,delegated inside runtime container
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam/build
+Built Template   : .aws-sam/build/template.yaml
+
+Commands you can use next
+=========================
+[*] Invoke Function: sam local invoke
+[*] Deploy: sam deploy --guided
+
+Running PythonPipBuilder:ResolveDependencies
+Running PythonPipBuilder:CopySource
+
+lsal .aws-sam/*
+total 8
+14323005 drwxr-xr-x  15 outan  staff  -  480B  2 17 13:08:31 2020 HelloWorldFunction/
+14323161 -rw-r--r--   1 outan  staff  -  1.0K  2 17 13:08:32 2020 template.yaml
+```
 
 
 
