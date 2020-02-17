@@ -112,6 +112,9 @@ CloudFormation については下記ページで取り上げています。
 # ローカルテスト
 ## 指定Lambda関数を実行( sam local invoke )
 sam local invoke でLambda関数を指定して、ローカルテストを実行できます。
+* lambdaのruntimeのdocker コンテナをローカルにダンロードし、稼働させる
+* 指定したeventでコンテナに投げる
+* コンテナからresposeを返す。
 
 HelloWorldFunctionはtemplate.yaml中のResourcesで定義したので、invokeできる。
 ```
