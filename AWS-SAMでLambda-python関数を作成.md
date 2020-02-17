@@ -110,10 +110,10 @@ CloudFormation については下記ページで取り上げています。
 
 
 # ローカルテスト
-## 指定Lambda関数を実行( sam local invoke )
+## 単体テスト：指定Lambda関数を実行( sam local invoke )
 sam local invoke でLambda関数を指定して、ローカルテストを実行できます。
 * lambdaのruntimeのdocker コンテナをローカルにダンロードし、稼働させる
-* 指定したeventでコンテナに投げる
+* 指定したeventでコンテナに投げる(Test a single function by invoking it directly with a test event)
 * コンテナからresposeを返す。
 
 HelloWorldFunctionはtemplate.yaml中のResourcesで定義したので、invokeできる。
@@ -134,7 +134,9 @@ REPORT RequestId: 98d4b1fa-0179-43ee-b01e-a15b47c76527 Duration: 9 ms Billed Dur
 ※lambci/lambda:python3.6 Docker containerがダウンロードされたようですが、 docker psでは確認できないようです。
 
 
-## ローカルAPI Gatewayの起動( sam local start-api )
+## 総合テスト：ローカルAPI Gateway利用( sam local start-api )
+SAM CLI can also emulate your application's API  
+sam local invokeでもlambdaを単体テストできるけど、総合テストをするためにローカルのAPI gatewayを利用する  
 sam local start-api を実行すると、ローカル上でAPI Gatewayを起動できます。
 ```
 $sam local start-api
