@@ -200,7 +200,7 @@ sam packegeの代わりに、aws cloudformation packageでも実行できる。
 https://dev.classmethod.jp/cloud/aws/understanding-codeuri-property-and-deployment-package-in-serverless-application-model/
 ```
 $ sam package \
->     --output-template-file packaged-template.yaml \
+>     --output-template-file packaged-template.yaml \　　　**→生のsam templateをベースにして、 cloudformations用のtemplateへ変換**
 >     --s3-bucket sample-sam-hello-world-outan
 Uploading to 2cf4a877845b58e566c2fd9ceb751b40  847 / 847.0  (100.00%)
 Successfully packaged artifacts and wrote output template to file packaged-template.yaml.
