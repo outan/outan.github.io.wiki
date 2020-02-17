@@ -10,6 +10,12 @@ $ brew install aws-sam-cli
 $ sam --version
 SAM CLI, version 0.18.0
 ```
+追記： samをアップデート
+```
+brew upgrade aws-sam-cli
+sam --version
+SAM CLI, version 0.41.0
+```
 
 # アプリケーションの作成
 
