@@ -415,3 +415,15 @@ Waiting for changeset to be created..
 Waiting for stack create/update to complete
 Successfully created/updated stack - NotifyBillingToSlack
 ```
+
+追記：
+これまで
+```
+$ aws s3 mb s3://(バケット名)
+$ sam package --s3-bucket (バケット名) --output-template-file out.yaml
+$ sam deploy --template-file out.yaml --capabilities CAPABILITY_IAM --stack-name (CFnスタック名)
+```
+これから
+```
+sam deploy
+```
