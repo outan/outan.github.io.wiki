@@ -178,7 +178,8 @@ REPORT RequestId: cf58f644-552a-4308-b6cb-55c5a15ac178 Duration: 5 ms Billed Dur
 
 ## テンプレートを検証( sam validate )
 sam validate でテンプレートを検証できます。
-内容の検証ではなくYAMLファイルとしてのフォーマットを検証するだけ。
+本当にcloudformationのスタックが作成できるかどうかの検証ではなく、あくまでもSAM
+テンプレートが正しくCloudformationの文法に変換できるかどうかというYAMLファイルのフォーマットを検証するだけ。
 
 ```
 $ sam validate
